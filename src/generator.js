@@ -28,13 +28,14 @@ export async function generateProject(input) {
   const files = {
     'package.json': json(pkg),
     '.gitignore': 'node_modules\ndist\n*.local\n',
+    'pnpm-workspace.yaml': 'packages:\n  - .\nallowBuilds:\n  esbuild: true\n  vue-demi: true\nonlyBuiltDependencies:\n  - esbuild\n  - vue-demi\n',
     'index.html': `<!doctype html>\n<html lang="en"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>${projectName}</title></head><body><div id="app"></div><script type="module" src="/src/main.${mod}"></script></body></html>\n`,
     'vite.config.js': "import { defineConfig } from 'vite';\nimport vue from '@vitejs/plugin-vue';\nimport { fileURLToPath, URL } from 'node:url';\n\nexport default defineConfig({\n  plugins: [vue()],\n  resolve: { alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) } },\n});\n",
     [`src/main.${mod}`]: "import { createApp } from 'vue';\nimport App from './App.vue';\nimport './index.css';\n\nconst app = createApp(App);\n// ARCHKIT_PLUGINS\napp.mount('#app');\n",
     'src/index.css': appStyles(tailwind),
     [ts ? 'tsconfig.json' : 'jsconfig.json']: json({ compilerOptions: { target: 'ES2022', useDefineForClassFields: true, lib: ['ES2022', 'DOM', 'DOM.Iterable'], module: 'ESNext', skipLibCheck: true, moduleResolution: 'Bundler', allowImportingTsExtensions: true, resolveJsonModule: true, isolatedModules: true, noEmit: true, strict: true, baseUrl: '.', paths: { '@/*': ['./src/*'] } }, include: ['src/**/*.js', 'src/**/*.ts', 'src/**/*.d.ts', 'src/**/*.vue'] }),
     'src/vite-env.d.ts': '/// <reference types="vite/client" />\n' + (ts ? "\ndeclare module '*.vue' {\n  import type { DefineComponent } from 'vue';\n  const component: DefineComponent;\n  export default component;\n}\n" : ''),
-    'README.md': `# ${projectName}\n\nA Vue 3 + Vite task starter using **${architecture}**, ${language} and ${shadcn ? 'shadcn-vue with Tailwind CSS' : tailwind ? 'Tailwind CSS' : 'plain CSS'}.\n\n## Run\n\nUse Node.js 20.19+ in the 20.x line or 22.12+.\n\n\`\`\`sh\nnpm install\nnpm run dev\n\`\`\`\n\nRun \`npm run build\` for production and \`npm run preview\` to preview it. The task list is an in-memory example. See PROJECT_STRUCTURE.md for generated files and dependencies.\n`,
+    'README.md': `# ${projectName}\n\nA Vue 3 + Vite task starter using **${architecture}**, ${language} and ${shadcn ? 'shadcn-vue with Tailwind CSS' : tailwind ? 'Tailwind CSS' : 'plain CSS'}.\n\n## Run\n\nUse Node.js 20.19+ in the 20.x line or 22.12+.\n\n\`\`\`sh\nnpm install\nnpm run dev\n\`\`\`\n\nAlternatively, run \`pnpm install\` and \`pnpm dev\`. The generated pnpm configuration allows install scripts for esbuild and vue-demi. Other dependencies with install scripts still require review.\n\nRun \`npm run build\` for production and \`npm run preview\` to preview it. The task list is an in-memory example. See PROJECT_STRUCTURE.md for generated files and dependencies.\n`,
     ...architectureSources,
   };
   applyVueIntegrations(files, pkg, options);

@@ -17,6 +17,8 @@ npm run dev
 
 Alternatively, run `npx create-vue-archkit@latest my-app`. To generate in the current directory, run `npx create-vue-archkit@latest .` in an **empty** directory with a valid lowercase npm package name. The generator does not overwrite existing files. Dependencies are installed separately after generation. Run `npm run build` and `npm run preview` to build and preview a production app.
 
+Generated projects also support `pnpm install` and `pnpm dev`. The generated pnpm configuration permits the install scripts of esbuild and vue-demi; other dependencies with install scripts still require review.
+
 ## Choose your setup
 
 - **Architecture:** Type-Based, Feature-Based, Domain-Based, Feature-Sliced Design, or Atomic Design. Each organizes the example into its own folders.
