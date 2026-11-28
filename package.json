@@ -1,0 +1,16 @@
+{
+  "name": "create-vue-archkit",
+  "version": "1.0.0",
+  "description": "Scaffold Vue and Vite apps with your choice of project architecture",
+  "keywords": ["vue", "vite", "scaffolding", "project-generator", "architecture", "typescript"],
+  "repository": { "type": "git", "url": "git+https://github.com/MrFarhann/vue-archkit.git" },
+  "homepage": "https://github.com/MrFarhann/vue-archkit#readme",
+  "bugs": { "url": "https://github.com/MrFarhann/vue-archkit/issues" },
+  "type": "module",
+  "bin": { "create-vue-archkit": "bin/cli.js" },
+  "files": ["bin", "src", "README.md"],
+  "engines": { "node": "^20.19.0 || >=22.12.0" },
+  "scripts": { "test": "node --test --test-concurrency=1 test/*.test.js" },
+  "dependencies": { "@inquirer/prompts": "7.10.1" },
+  "license": "MIT"
+}
